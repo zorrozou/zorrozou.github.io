@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#141614">
   {% seo %}
   <link rel="icon" href="{{ '/assets/parallax/mark.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/parallax/type/archive-han.css' | relative_url }}?v=1">
   <link rel="stylesheet" href="{{ '/assets/parallax/reader.css' | relative_url }}?v={{ site.github.build_revision }}">
   <script defer src="{{ '/assets/parallax/reader.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
 </head>
-<body id="top">
+<body id="top"{% if page.url == "/" %} class="book-index"{% endif %}>
 <a class="skip" href="#reading">跳到正文</a>
 <header class="bar">
   <div class="wrap top-row">
@@ -19,7 +20,7 @@
     </a>
     <nav aria-label="站点导航">
       <a href="{{ '/' | relative_url }}">文集目录</a>
-      <a href="https://zorrozou.online/#experiments">实验室</a>
+      <a href="https://zorrozou.online/posts/">主站手记 ↗</a>
     </nav>
   </div>
 </header>

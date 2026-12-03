@@ -1,6 +1,5 @@
 @font-face{font-family:Instrument;src:url(instrument-italic.woff2) format("woff2");font-style:italic;font-display:swap}
-@font-face{font-family:ParallaxSong;src:url(parallax-song.woff2) format("woff2");font-display:swap}
-:root{--ink:#252822;--paper:#f4f1e9;--muted:#62665c;--line:#cfc9bb;--accent:#944126;--serif:"Songti SC",ParallaxSong,STSong,SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{--ink:#252822;--paper:#f4f1e9;--muted:#62665c;--line:#cfc9bb;--accent:#944126;--serif:"Parallax Kai",Georgia,"Kaiti SC",KaiTi,"Songti SC",serif;--sans:"Parallax Hei",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}html{scroll-padding-top:85px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:2px solid #a66c41;outline-offset:3px}
 .wrap{width:min(1200px,calc(100% - clamp(36px,10vw,144px)));margin-inline:auto}
@@ -31,3 +30,32 @@ hr{border:0;border-top:1px solid var(--line);margin:25px 0}.book-foot{padding:30
 .highlight .k,.highlight .kd,.highlight .kn { color:#804225; font-weight:600; }
 .highlight .s,.highlight .s1,.highlight .s2 { color:#3c604b; }
 .highlight .c,.highlight .c1,.highlight .cm { color:#61665a; font-style:italic; }
+
+#reading {
+  max-width: 48rem;
+  font-size: clamp(1rem, .97rem + .24vw, 1.14rem);
+  line-height: 1.9;
+}
+#reading :is(h1, h2, h3, h4) { font-weight: 500; text-wrap: pretty; }
+#reading h1 { line-height: 1.25; letter-spacing: -.025em; }
+#reading p { margin-block: .9em; }
+.book-index #reading h2 {
+  border-top: 1px solid var(--line);
+  padding-top: .65em;
+  margin-bottom: .45em;
+}
+.book-index #reading > ul { list-style: none; padding: 0; }
+.book-index #reading > ul > li { border-bottom: 1px solid var(--line); margin: 0; }
+.book-index #reading > ul > li > a {
+  display: block;
+  padding: .55em .1em;
+  color: var(--ink);
+  line-height: 1.65;
+  text-decoration: none;
+}
+.book-index #reading > ul a:hover, .book-index #reading > ul a:focus-visible { color: var(--accent); }
+@media (max-width: 760px) {
+  #reading { text-align: start; line-height: 1.85; }
+  #reading h1 { margin-bottom: .65em; }
+  .contents .collection { font-size: 1.1rem; }
+}
