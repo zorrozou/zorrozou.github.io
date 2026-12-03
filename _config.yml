@@ -1,6 +1,6 @@
-title: Zorro's Linux Book 
+title: 穷佐罗的 Linux 书 
 logo: /assets/img/logo.png
-description: Hi, I'm zorro.
+description: 视差手记的 Linux 文集，记录内核、文件系统与性能调优。
 show_downloads: false 
 google_analytics:
 theme: jekyll-theme-time-machine
