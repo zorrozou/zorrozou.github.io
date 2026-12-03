@@ -1,157 +1,45 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
-  <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-{% seo %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
-    <!--[if lt IE 9]>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
-    <![endif]-->
-  </head>
-  <body>
-    <div class="wrapper">
-      <header>
-        <h1><a href="{{ "/" | absolute_url }}">{{ site.title | default: site.github.repository_name }}</a></h1>
-        
-        {% if site.logo %}
-          <img src="{{site.logo | relative_url}}" alt="Logo" />
-        {% endif %}
-
-        <p>{{ site.description | default: site.github.project_tagline }}</p>
-
-        {% if site.github.is_project_page %}
-        <p class="view"><a href="{{ site.github.repository_url }}">View the Project on GitHub <small>{{ site.github.repository_nwo }}</small></a></p>
-        {% endif %}
-
-        {% if site.github.is_user_page %}
-        <p class="view"><a href="{{ site.github.owner_url }}">View My GitHub Profile</a></p>
-        {% endif %}
-
-        {% if site.show_downloads %}
-        <ul class="downloads">
-          <li><a href="{{ site.github.zip_url }}">Download <strong>ZIP File</strong></a></li>
-          <li><a href="{{ site.github.tar_url }}">Download <strong>TAR Ball</strong></a></li>
-          <li><a href="{{ site.github.repository_url }}">View On <strong>GitHub</strong></a></li>
-        </ul>
-        {% endif %}
-
-        <nav id="toc" class="toc">
-          <h3 class="toc-title">目录</h3>
-          <ul id="toc-list"></ul>
-        </nav>
-      </header>
-      <section>
-
-      {{ content }}
-
-      </section>
-      <footer>
-        {% if site.github.is_project_page %}
-        <p>This project is maintained by <a href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a></p>
-        {% endif %}
-        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
-      </footer>
-    </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
-    <script>
-    (function() {
-      var section = document.querySelector('section');
-      var tocList = document.getElementById('toc-list');
-      var tocNav = document.getElementById('toc');
-      if (!section || !tocList || !tocNav) return;
-
-      var headings = section.querySelectorAll('h2, h3');
-      if (headings.length === 0) {
-        tocNav.style.display = 'none';
-        return;
-      }
-
-      headings.forEach(function(heading, index) {
-        if (!heading.id) {
-          heading.id = 'heading-' + index;
-        }
-        var li = document.createElement('li');
-        li.className = 'toc-' + heading.tagName.toLowerCase();
-        var a = document.createElement('a');
-        a.href = '#' + heading.id;
-        a.textContent = heading.textContent;
-        a.title = heading.textContent;
-        li.appendChild(a);
-        tocList.appendChild(li);
-      });
-
-      // Highlight current section on scroll
-      var tocLinks = tocList.querySelectorAll('a');
-      var headingArr = Array.prototype.slice.call(headings);
-      window.addEventListener('scroll', function() {
-        var scrollPos = window.scrollY || document.documentElement.scrollTop;
-        var current = null;
-        for (var i = 0; i < headingArr.length; i++) {
-          if (headingArr[i].offsetTop <= scrollPos + 80) {
-            current = headingArr[i];
-          }
-        }
-        tocLinks.forEach(function(link) {
-          link.classList.remove('toc-active');
-        });
-        if (current && current.id) {
-          var activeLink = tocList.querySelector('a[href="#' + current.id + '"]');
-          if (activeLink) {
-            activeLink.classList.add('toc-active');
-            // Scroll the TOC to keep active item visible
-            var tocContainer = tocNav;
-            var linkTop = activeLink.offsetTop - tocContainer.offsetTop;
-            if (linkTop < tocContainer.scrollTop || linkTop > tocContainer.scrollTop + tocContainer.clientHeight - 30) {
-              tocContainer.scrollTop = linkTop - 60;
-            }
-          }
-        }
-      });
-    })();
-    </script>
-    <!-- Mermaid.js support -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-    <script>
-    (function() {
-      // Initialize mermaid
-      mermaid.initialize({
-        startOnLoad: false,
-        theme: 'default',
-        securityLevel: 'loose',
-        fontFamily: '"Inter", "Noto Serif SC", sans-serif',
-        flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
-        sequence: { useMaxWidth: true, showSequenceNumbers: false }
-      });
-
-      // Convert ```mermaid code blocks to mermaid divs
-      document.querySelectorAll('pre > code.language-mermaid').forEach(function(codeBlock, index) {
-        var pre = codeBlock.parentElement;
-        var div = document.createElement('div');
-        div.className = 'mermaid';
-        div.textContent = codeBlock.textContent;
-        pre.parentElement.replaceChild(div, pre);
-      });
-
-      // Also handle <code class="language-mermaid"> without pre wrapper
-      document.querySelectorAll('code.language-mermaid').forEach(function(codeBlock) {
-        if (codeBlock.parentElement.tagName !== 'PRE') {
-          var div = document.createElement('div');
-          div.className = 'mermaid';
-          div.textContent = codeBlock.textContent;
-          codeBlock.parentElement.replaceChild(div, codeBlock);
-        }
-      });
-
-      mermaid.run();
-    })();
-    </script>
-    {% if site.google_analytics %}
+<!doctype html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141614">
+  {% seo %}
+  <link rel="icon" href="{{ '/assets/parallax/mark.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/parallax/reader.css' | relative_url }}?v={{ site.github.build_revision }}">
+  <script defer src="{{ '/assets/parallax/reader.js' | relative_url }}?v={{ site.github.build_revision }}"></script>
+</head>
+<body id="top">
+<a class="skip" href="#reading">跳到正文</a>
+<header class="bar">
+  <div class="wrap top-row">
+    <a class="brand" href="https://zorrozou.online/" aria-label="返回视差手记首页">
+      <img src="{{ '/assets/parallax/mark.png' | relative_url }}" width="28" height="28" alt="">
+      <i lang="en">Parallax</i><span>视差手记</span>
+    </a>
+    <nav aria-label="站点导航">
+      <a href="{{ '/' | relative_url }}">文集目录</a>
+      <a href="https://zorrozou.online/#experiments">实验室</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap book-layout">
+  <aside class="contents" aria-label="阅读导航">
+    <a class="collection" href="{{ '/' | relative_url }}">穷佐罗的 Linux 书</a>
+    <details id="toc" hidden>
+      <summary>本页目录</summary>
+      <nav aria-label="本页章节"><ul id="toc-list"></ul></nav>
+    </details>
+  </aside>
+  <main id="reading" tabindex="-1" data-mermaid="{{ '/assets/parallax/mermaid.min.js' | relative_url }}">{{ content }}</main>
+</div>
+<footer class="book-foot">
+  <div class="wrap"><span>穷佐罗的 Linux 书</span>
+    <nav aria-label="页脚导航"><a href="https://zorrozou.online/">视差手记</a>
+      <a href="{{ '/' | relative_url }}">文章目录</a><a href="#top">回到页首 ↑</a></nav>
+  </div>
+</footer>
+{% if site.google_analytics %}
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
       (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -160,6 +48,6 @@
       ga('create', '{{ site.google_analytics }}', 'auto');
       ga('send', 'pageview');
     </script>
-    {% endif %}
-  </body>
+{% endif %}
+</body>
 </html>
